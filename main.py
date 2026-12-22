@@ -5,7 +5,8 @@ LINE = "I saw it, typed 'haha' in my head, felt the conversation was complete, a
 LIMIT = 160
 
 def main() -> None:
-    if "\n" in LINE:
+    # Guard the one-line format before writing the entry file.
+    if "\n" in LINE or "\r" in LINE:
         raise ValueError("entry must stay on a single line")
     if not 1 <= len(LINE) <= LIMIT:
         raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
